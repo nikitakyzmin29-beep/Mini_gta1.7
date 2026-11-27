@@ -1,0 +1,35 @@
+name: Build MINI GTA 3D APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build APK
+        run: |
+          mkdir -p app/src/main/assets
+          mkdir -p app/src/main/res/drawable-nodpi
+
+          cp *.html app/src/main/assets/index.html
+          cp icon.png app/src/main/res/drawable-nodpi/icon.png
+
+          echo "Исходники подготовлены"
